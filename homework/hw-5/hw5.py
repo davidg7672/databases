@@ -171,6 +171,24 @@ def remove_border(cn):
         cn.commit()
         print("Successfully Removed Border\n")
         rs.close()
+        
+    country_code_1 = input("Country code 1..:").upper()
+    country_code_2 = input("Country code 2..:").upper()
+    q1 = 'SELECT * FROM border WHERE (country_code_1 = %s AND country_code_2 = %s) OR (country_code_1 = %s AND country_code_2 = %s)'
+    q2 = 'DELETE FROM border WHERE (country_code_1 = %s AND country_code_2 = %s) OR (country_code_1 = %s AND country_code_2 = %s)'
+    
+    with cn.cursor() as rs:
+        rs.execute(q1, (country_code_1, country_code_2, country_code_2, country_code_1))
+        
+        border = rs.fetchone()
+        
+        if not border:
+            print("border doesn't exists\n")
+            rs.close()
+            return
+        
+        cn.commit()
+        rs.close()
 
 """
 Function: print_menu()

@@ -29,6 +29,12 @@
 
 -   Dynamic SQL
 
+#### Homework 6
+
+#### Homework 7
+
+#### Homework 8
+
 ## Author
 
 -   David Sosa - dsosavidal@zagmail.gonzaga.edu
