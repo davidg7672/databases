@@ -6,7 +6,7 @@ example-config.py
 
 config.py
 example_config.py
-.DS_example
+.DS_Store
 
 cpp/
 java/

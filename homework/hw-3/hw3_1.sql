@@ -1,11 +1,11 @@
 /*======================================================================
- * 
+ *
  *  NAME:    David Sosa
  *  ASSIGN:  HW-3, Part 1
  *  COURSE:  CPSC 321, Fall 2025
  *  DESC:    Table definition for part one. All tables defined and data
- *           inserted to those tables. 
- * 
+ *           inserted to those tables.
+ *
  *======================================================================*/
 
 -- dropping tables
@@ -26,7 +26,7 @@ CREATE TABLE country (
 
     PRIMARY KEY (country_code)
 );
-INSERT INTO country (country_code, country_name, gdp, inflation) VALUES 
+INSERT INTO country (country_code, country_name, gdp, inflation) VALUES
 ('US', 'United States of America', 21433, 1.8),
 ('MX', 'Mexico', 12600, 4.2),
 ('CA', 'Canada', 21433, 2.1),
@@ -39,7 +39,7 @@ INSERT INTO country (country_code, country_name, gdp, inflation) VALUES
 *   Purpose: represents a province
 *======================================================================*/
 CREATE TABLE province (
-    province_name VARCHAR(40) NOT NULL, 
+    province_name VARCHAR(40) NOT NULL,
     country_code CHAR(2) NOT NULL,
     area INT NOT NULL,
 
@@ -208,7 +208,7 @@ CREATE TABLE border (
     country_code_1 CHAR(2) NOT NULL,
     country_code_2 CHAR(2) NOT NULL,
     border_length INT NOT NULL,
-    
+
     PRIMARY KEY (country_code_1, country_code_2),
     FOREIGN KEY (country_code_1) REFERENCES country(country_code),
     FOREIGN KEY (country_code_2) REFERENCES country(country_code),

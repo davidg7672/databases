@@ -92,3 +92,17 @@ ORDER BY num_rentals DESC;
 SELECT a.actor_id, a.first_name, a.last_name
 FROM actor a
 WHERE NOT EXISTS
+
+SELECT pt_id AS stock_id, c_name, loc_id
+FROM part
+WHERE quantity > 0
+UNION
+SELECT pr_id AS stock_id, c_name, loc_id
+FROM product
+
+SELECT p.pt_id, p.batch_id, p.quantity
+FROM part p
+EXCEPT
+SELECT p2.pt_id, p2.batch_id, p2.quantity
+FROM part p2, part p3
+WHERE p3.quantity > p2.quantity

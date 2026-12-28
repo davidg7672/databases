@@ -2,6 +2,14 @@
 
 -   Code, Homework, & Notes for CPSC 321
 
+## Structure
+
+-   `homework/hw-N/` - everything for one assignment: handout, SQL/Python, practice questions, and my write-up (`hw-N-writeup.pdf`)
+-   `psql-cheatsheet.md` - quick `psql` reference
+-   `makefile` - `make psql` connects to the class database
+
+`practice/` and `exams/` are kept locally and not tracked by git.
+
 ## Homework
 
 ##### Homework 1

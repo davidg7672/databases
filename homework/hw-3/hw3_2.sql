@@ -1,11 +1,11 @@
 /*======================================================================
- * 
+ *
  *  NAME:    David Sosa
  *  ASSIGN:  HW-3, Part 2
  *  COURSE:  CPSC 321, Fall 2025
  *  DESC:    Queries from part 1. Creating queries from the first part of
  *           the assignment.
- * 
+ *
  *======================================================================*/
 
 -- Query 1: Find provinces with small areas in countries with high inflation
@@ -14,8 +14,6 @@
 SELECT country.country_code, country.country_name, country.inflation, province.province_name, province.area
 FROM country, province
 WHERE country.country_code = province.country_code AND -- make sure same country
-    province.area <= 50000 AND                      -- checking province area
-    country.inflation >= 1.8                 -- checking inflation
 ORDER BY country.inflation DESC, country.country_code ASC, province.area ASC; -- sorting by condition
 
 -- Query 2: Same as Query 1 but using JOIN syntax instead of comma joins
